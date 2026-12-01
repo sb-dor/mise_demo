@@ -1,3 +1,22 @@
 [tools]
 flutter = "3.35.7-stable"
 node = "22"
+ruby = "3.3"
+cocoapods = "1.16"
+firebase = "latest"
+lefthook = "latest"
+
+[tasks.gen]
+description = "Кодогенерация (freezed, json_serializable)"
+run = "dart run build_runner build --delete-conflicting-outputs"
+
+[tasks.check]
+description = "Форматирование, анализ и тесты"
+run = [
+  "dart format --set-exit-if-changed .",
+  "flutter analyze",
+  "flutter test",
+]
+
+[tasks.clean]
+run = ["flutter clean", "flutter pub get"]
